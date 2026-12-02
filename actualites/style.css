@@ -1,0 +1,50 @@
+/* Styles for the news pages. Colours and fonts match index.html. */
+:root {
+  --bg: #f2f5f1; --surface: #ffffff; --fg: #13201a; --muted: #4d5f56; --line: #d3ddd6;
+  --accent: #0d6a4c; --accent-ink: #ffffff; --accent-soft: #dcefe6;
+  --warn: #8a5a00; --warn-soft: #fbefd6; --stop: #b0261d; --stop-soft: #fbe3e0;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1612; --surface: #16211c; --fg: #e4ece7; --muted: #a2b4aa; --line: #2b3a33;
+    --accent: #52c698; --accent-ink: #06130d; --accent-soft: #173a2c;
+    --warn: #e8b552; --warn-soft: #3a2d12; --stop: #f07b70; --stop-soft: #3d1a17;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.65; }
+.wrap { max-width: 44rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); font-weight: 800; margin: 0 0 12px; }
+h2 { font-size: 1.45rem; font-weight: 800; margin: 36px 0 10px; }
+a { color: var(--accent); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.eyebrow, .date { font-family: var(--font-mono); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+header.top { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+header.top .wrap { max-width: 62rem; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; }
+.brand { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; color: var(--fg); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.brand-mark { width: 28px; height: 28px; border: 2.5px solid var(--accent); border-radius: 50%; display: grid; place-items: center; color: var(--accent); font-family: var(--font-mono); font-size: .7rem; font-weight: 600; transform: rotate(-12deg); }
+nav.links { display: flex; gap: 18px; font-size: .95rem; }
+nav.links a { color: var(--muted); text-decoration: none; }
+nav.links a:hover, nav.links a[aria-current] { color: var(--fg); }
+
+main { padding-block: 40px 56px; }
+.summary { background: var(--accent-soft); border-radius: 12px; padding: 16px 18px; font-weight: 700; margin: 20px 0; }
+.summary.stop { background: var(--stop-soft); }
+article ul, article ol { padding-left: 1.2rem; display: grid; gap: 6px; }
+.sources { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .92rem; color: var(--muted); }
+
+.posts { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 14px; }
+.posts li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: grid; gap: 6px; }
+.posts a { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; text-decoration: none; color: var(--fg); }
+.posts a:hover { color: var(--accent); }
+.posts p { margin: 0; color: var(--muted); font-size: .97rem; }
+
+footer { border-top: 1px solid var(--line); padding-block: 28px 40px; font-size: .9rem; color: var(--muted); }
+footer p { margin: 0 0 10px; }
