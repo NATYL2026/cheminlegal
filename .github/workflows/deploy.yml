@@ -1,0 +1,23 @@
+name: Deploy to Cloudflare Pages
+
+# Cloudflare's GitHub integration sometimes misses a push to main, so this
+# calls the project's deploy hook as a backup. A second deploy of the same
+# commit is harmless. Needs the CLOUDFLARE_DEPLOY_HOOK repository secret.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call the Cloudflare Pages deploy hook
+        env:
+          HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::warning::CLOUDFLARE_DEPLOY_HOOK secret is not set; skipping."
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK"
