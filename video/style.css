@@ -48,6 +48,7 @@ html.portrait .item{font-size:40px}
 .chap b{color:var(--accent)}
 .ptext{position:absolute;left:var(--pad);right:var(--pad);bottom:170px;font-size:88px;line-height:1.1;color:#fff}
 .ptext .hl{color:var(--fg)}
+.ptext .hl::before{top:-6%;bottom:2%}
 .credit{position:absolute;right:60px;bottom:50px;font:400 22px 'IBM Plex Mono';color:#d6ded9}
 /* end */
 .end{background:var(--accent);color:#fff}

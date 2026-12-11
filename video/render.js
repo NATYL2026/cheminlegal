@@ -4,6 +4,7 @@
 const fs = require('fs'), path = require('path'), os = require('os');
 const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
+const { commons } = require('./image');
 
 const FPS = 30;
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -63,7 +64,15 @@ function page(video, fmt) {
 async function renderOne(file, fmt) {
   const video = JSON.parse(fs.readFileSync(file, 'utf8'));
   const base = path.resolve(path.dirname(file));
-  for (const s of video.scenes) if (s.image && !/^(file|data):/.test(s.image)) s.image = 'file://' + path.resolve(base, s.image);
+  const credits = [];
+  for (const s of video.scenes) {
+    if (s.commons) {           // an image picked by hand on Wikimedia Commons, by its exact file name
+      const c = await commons(s.commons, path.join(base, 'images'));
+      s.image = c.file; s.credit = s.credit || c.credit; credits.push(`${c.credit} · ${c.page}`);
+    }
+    if (s.image && !/^(file|data):/.test(s.image)) s.image = 'file://' + path.resolve(base, s.image);
+  }
+  if (credits.length) fs.writeFileSync(path.join(base, `${path.basename(file, '.json')}-credits.txt`), credits.join('\n') + '\n');
   const { html, W, H, total } = page(video, fmt);
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cl-'));
   fs.writeFileSync(path.join(tmp, 'v.html'), html);

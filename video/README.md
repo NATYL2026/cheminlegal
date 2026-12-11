@@ -20,8 +20,22 @@ Chaque scène a un `type` et une durée `dur` en secondes. Dans les textes, `*mo
 | `statement` | `text`, `label` | Une phrase forte en grand |
 | `fact` | `label`, `date`, `text`, `sub`, `source` | Un fait officiel daté, avec sa source |
 | `list` | `label`, `title`, `items` (`text`, `ok`), `source` | Faux contre vrai : adresses, documents, signes d'arnaque |
-| `photo` | `image`, `chapter`, `text`, `credit` | Photo plein écran avec texte et crédit obligatoire |
+| `photo` | `commons` (ou `image`), `chapter`, `text`, `credit` | Photo plein écran avec texte et crédit obligatoire |
 | `end` | `text` (facultatif) | Écran de fin vert : « Nous ne demandons jamais d'argent. » |
+
+## Images : choisies à la main, jamais cherchées au hasard
+
+Une scène `photo` nomme **le fichier exact** sur Wikimedia Commons :
+
+```json
+{"type": "photo", "commons": "File:Exterior of the United States Department of State Harry S. Truman Building, Washington, D.C., spring 2024 - 15.jpg", "text": "..."}
+```
+
+Au rendu, `image.js` télécharge ce fichier, vérifie sa licence (domaine public, CC0, CC BY, CC BY-SA ; refuse NC, ND et l'absence de licence) et écrit le crédit à l'écran. Tous les crédits sont aussi enregistrés dans `<nom>-credits.txt`, à coller dans la description YouTube.
+
+Chaque image est choisie et regardée avant d'être utilisée : elle doit montrer ce que dit la phrase. Pas de visage identifiable, jamais de vraies victimes.
+
+Derrière un proxy, lancer Node avec `NODE_USE_ENV_PROXY=1`. Si Wikimedia répond « trop de requêtes », l'outil attend et réessaie tout seul.
 
 ## Règles (comme sur le site)
 

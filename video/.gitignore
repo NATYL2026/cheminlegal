@@ -1,2 +1,4 @@
 *.mp4
+*-credits.txt
+images/
 node_modules/
