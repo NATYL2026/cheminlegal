@@ -1,0 +1,26 @@
+{
+  "title": "Loterie DV-2027 : le message « vous avez gagné » est une arnaque",
+  "article": "https://cheminlegal.com/actualites/loterie-dv-2027",
+  "scenes": [
+    {"type": "question", "dur": 6,
+     "from": "+1 (202) ••• •••• · WhatsApp",
+     "message": "Félicitations ! Vous avez gagné la loterie américaine DV. Envoyez 150 000 FCFA pour vos frais de dossier.",
+     "question": "Ce message est-il\nofficiel ?",
+     "choices": ["Vrai", "Faux"],
+     "note": "Message d'exemple, inventé pour la vidéo."},
+    {"type": "statement", "dur": 4.5,
+     "text": "Faux. Le gouvernement\naméricain n'envoie\n*jamais* ce message."},
+    {"type": "fact", "dur": 5.5,
+     "label": "LOTERIE DV-2027 · OÙ EN EST-ON ?",
+     "date": "AU 2 DÉCEMBRE 2026",
+     "text": "Les inscriptions ne sont pas ouvertes.\nAucune date n'est annoncée.",
+     "sub": "Il n'y a *rien à payer* pour l'instant.",
+     "source": "dvprogram.state.gov · vérifié le 2 décembre 2026"},
+    {"type": "list", "dur": 5.5,
+     "label": "COMMENT VÉRIFIER",
+     "title": "Le seul site officiel se termine par *.state.gov*",
+     "items": [{"text": "dv-loterie-usa.com", "ok": false}, {"text": "dvprogram.state.gov", "ok": true}],
+     "source": "travel.state.gov"},
+    {"type": "end", "dur": 5}
+  ]
+}
