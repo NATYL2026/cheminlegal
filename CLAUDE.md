@@ -3,6 +3,8 @@
 Contexte pour Claude Code (et tout autre assistant) qui travaille sur ce dépôt.
 Le site est **cheminlegal.com**. Le propriétaire est Willy (GitHub `NATYL2026`), qui écrit en français ou en anglais.
 
+**Tout le contenu du site** (chaque page, chaque section, les 12 voies, les 16 bourses, les voies fermées, les arnaques, les 6 articles d'actualité, avec liens) est décrit dans [`CONTENU.md`](CONTENU.md). Lisez-le avant de modifier le contenu, et mettez-le à jour quand vous le changez.
+
 ## 1. Le projet en bref
 
 - **Mission :** guide gratuit, en français, pour les Africains francophones (Cameroun, Côte d'Ivoire, Sénégal, RDC, etc.) qui veulent **étudier, se former ou travailler légalement** en Europe (Allemagne, France, Belgique, Royaume-Uni…) et au Canada. Il couvre les voies ouvertes, les bourses, les voies fermées, les arnaques et les sites officiels.
@@ -22,6 +24,7 @@ favicon.svg, partage.png  Icône et image d'aperçu (Facebook / WhatsApp)
 robots.txt, sitemap.xml
 .github/workflows/link-check.yml  Vérifie les liens officiels chaque lundi (lychee) et ouvre une issue si cassés
 README.md               Comment c'est construit + comment ajouter une actualité
+CLAUDE.md, CONTENU.md   Contexte du projet et inventaire du contenu (pour Claude Code)
 ```
 
 Dans `index.html` :
@@ -48,12 +51,13 @@ Pour tester en local : `python3 -m http.server` à la racine, puis ouvrir http:/
 3. L'ajouter **en haut** de la liste dans `actualites/index.html`.
 4. Le mettre dans le bloc « Ce qui vient de changer » de `index.html` (garder **5** articles, retirer le plus ancien).
 5. Ajouter l'URL dans `sitemap.xml` et mettre à jour les `lastmod` de `/` et `/actualites/`.
+6. Ajouter un résumé de l'article dans `CONTENU.md`.
 
 **Format d'un article :** titre daté → réponse en une ligne (« En bref : … ») → ce qui s'est passé → ce que ça veut dire pour vous → comment reconnaître l'arnaque → sources officielles → « Information générale, pas un conseil juridique. » Chaque mise à jour change la date « Mis à jour le … ».
 
-**Articles en ligne (11 décembre 2026) :** `loterie-dv-2027`, `canada-francophones-2027`, `caution-visa-americain`, `eu-talent-pool` (2 déc.) ; `ebola-voyages-canada-rdc`, `royaume-uni-visa-graduate-18-mois` (7 déc.).
+**Articles en ligne (12 décembre 2026, détail dans `CONTENU.md`) :** `loterie-dv-2027`, `canada-francophones-2027`, `caution-visa-americain`, `eu-talent-pool` (2 déc.) ; `ebola-voyages-canada-rdc`, `royaume-uni-visa-graduate-18-mois` (7 déc.).
 
-**À suivre :** la loterie DV-2027 (toujours fermée au 7 déc., affaire en appel) ; les mesures Ebola du Canada (jusqu'au 25 février 2027) et l'ordre du CDC américain du 10 novembre (30 jours, peut être prolongé).
+**À suivre :** le visa Graduate britannique (passe à 18 mois le 1er janvier 2027 : mettre l'article à jour) ; les dates de bourses de nov.–déc. 2026 dans `DEADLINES`, déjà passées ; la loterie DV-2027 (toujours fermée au 7 déc., affaire en appel) ; les mesures Ebola du Canada (jusqu'au 25 février 2027) et l'ordre du CDC américain du 10 novembre (30 jours, peut être prolongé).
 
 ## 5. Ligne éditoriale et ton
 
