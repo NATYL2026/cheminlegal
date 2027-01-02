@@ -388,11 +388,11 @@ section[id] { scroll-margin-top: 70px; }
         <h2>Ce qui vient de changer</h2>
       </div>
       <ul class="scams">
+        <li><span class="tell">2 janvier 2027 · Hongrie</span><strong><a href="/actualites/hongrie-stipendium-hungaricum-2027">Bourse de Hongrie 2027-2028 : la date limite passe au 1er février 2027</a></strong></li>
         <li><span class="tell">31 décembre 2026 · Belgique</span><strong><a href="/actualites/belgique-metiers-penurie-2027">La Belgique recrute-t-elle vraiment 2,5 millions de travailleurs étrangers ? Non</a></strong></li>
         <li><span class="tell">28 décembre 2026 · France</span><strong><a href="/actualites/france-visa-etudiant-ressources">Visa étudiant France : il faut maintenant prouver 891,80 € par mois</a></strong></li>
         <li><span class="tell">28 décembre 2026 · États-Unis</span><strong><a href="/actualites/visa-immigrant-americain-75-pays">Visa immigrant américain refusé à cause des « 75 pays » : votre dossier doit être réexaminé</a></strong></li>
         <li><span class="tell">28 décembre 2026 · États-Unis</span><strong><a href="/actualites/loterie-dv-2027">Loterie DV-2027 : toujours fermée, les deux ordres d'ouverture des tribunaux sont suspendus</a></strong></li>
-        <li><span class="tell">22 décembre 2026 · Arnaques</span><strong><a href="/actualites/piege-emploi-yaounde">Fausse offre d'emploi à Yaoundé : enfermés jusqu'à ce qu'ils recrutent leurs proches</a></strong></li>
       </ul>
       <p style="margin-top:14px"><a href="/actualites/">Toutes les actualités →</a></p>
     </div>
@@ -626,8 +626,8 @@ const SCHOLARSHIPS = [
     note: "Bénin, Burkina Faso, Burundi, Cameroun, RDC, Guinée, Madagascar, Mali, Niger, Sénégal… La Côte d'Ivoire n'y figure pas. Une seule candidature par an. Moins de 35 ans (licence, master de 2 ans) ou 45 ans (master d'un an). Plusieurs masters ne sont plus financés en 2027–2028 : vérifiez la liste.",
     src: "https://www.vliruos.be/get-funded/study-scholarships" },
   { c: "Hongrie", t: "Stipendium Hungaricum", lv: ["L", "M", "D"], st: "ok", sl: "Ouvert",
-    cover: "Scolarité gratuite, allocation, logement. Pas le billet.", lang: "Anglais (souvent B2)", next: "15 janv. 2027, 14 h (heure de Budapest)",
-    note: "Seulement si votre pays a un accord avec la Hongrie : vérifiez la liste officielle. Votre ministère (le « partenaire d'envoi ») doit aussi valider le dossier, souvent avec un délai plus court.",
+    cover: "Scolarité gratuite, allocation, logement. Pas le billet.", lang: "Anglais (souvent B2)", next: "1er févr. 2027, 14 h (heure de Budapest)",
+    note: "Seulement si votre pays a un accord avec la Hongrie : vérifiez la liste officielle. Votre ministère (le « partenaire d'envoi ») doit aussi valider le dossier, parfois avec un délai plus court (le 15 janvier, par exemple).",
     src: "https://stipendiumhungaricum.hu" },
   { c: "Afrique", t: "Université panafricaine (Union africaine)", lv: ["M", "D"], st: "warn", sl: "À venir",
     cover: "Bourse complète de l'Union africaine", lang: "Français (Yaoundé) ou anglais", next: "Appel 2027–2028 pas encore publié (le précédent avait ouvert le 15 nov. 2025)",
@@ -682,11 +682,11 @@ const SCHOLARSHIPS = [
 const DEADLINES = [
   { when: "Pas encore publié", t: "Université panafricaine (Union africaine)", d: "L'appel 2027–2028 n'est pas encore en ligne. Surveillez au.int et au-pau.org.", lv: ["M", "D"], st: "warn", sl: "À vérifier", src: "https://www.au-pau.org/submission/" },
   { when: "6 janv. 2027", t: "Eiffel : dépôt par les universités", d: "Date limite nationale. Vous ne postulez pas vous-même : contactez votre université française.", lv: ["M", "D"], st: "ok", sl: "Confirmé", src: "https://www.campusfrance.org/fr/la-bourse-france-excellence-eiffel" },
-  { when: "15 janv. 2027", t: "Stipendium Hungaricum", d: "À 14 h, heure de Budapest. Candidature ouverte.", lv: ["L", "M", "D"], st: "ok", sl: "Confirmé", src: "https://stipendiumhungaricum.hu" },
   { when: "15 janv. 2027", t: "Suède : candidature au master (étape 1 de la bourse SI)", d: "Sans cette étape, vous ne pourrez pas demander la bourse en février.", lv: ["M"], st: "ok", sl: "Confirmé", src: "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/" },
   { when: "Selon le programme", t: "VLIR-UOS ICP Connect", d: "Candidature ouverte. Chaque programme fixe sa propre date : vérifiez sur la page du programme.", lv: ["L", "M"], st: "ok", sl: "Confirmé", src: "https://www.vliruos.be/get-funded/study-scholarships" },
   { when: "Janv.–févr. 2027", t: "Erasmus Mundus : la plupart des programmes", d: "Vérifiez chaque programme dans le catalogue.", lv: ["M"], st: "ok", sl: "Confirmé", src: "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en" },
   { when: "~31 janv. 2027", t: "Banque islamique de développement", d: "Licence à post-doctorat, pays membres.", lv: ["L", "M", "D"], st: "warn", sl: "Attendu", src: "https://www.isdb.org/scholarships" },
+  { when: "1er févr. 2027", t: "Stipendium Hungaricum", d: "À 14 h, heure de Budapest. Date repoussée (avant : 15 janvier). Votre pays peut garder une date plus courte.", lv: ["L", "M", "D"], st: "ok", sl: "Confirmé", src: "https://stipendiumhungaricum.hu" },
   { when: "8–24 févr. 2027", t: "Suède : bourse SI pour professionnels", d: "Le portail ferme à 14 h 59 (heure de Paris) le 24 février.", lv: ["M"], st: "ok", sl: "Confirmé", src: "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/" },
   { when: "Févr. 2027", t: "Australia Awards : ouverture du cycle 2028", d: "Les dates exactes seront publiées sur le site officiel.", lv: ["M"], st: "ok", sl: "Confirmé", src: "https://australiaawardsafrica.org/awards/apply/" },
   { when: "20 févr. 2027", t: "Türkiye Bursları", d: "Ouverture attendue le 10 janvier.", lv: ["L", "M", "D"], st: "warn", sl: "Attendu", src: "https://www.turkiyeburslari.gov.tr" },
